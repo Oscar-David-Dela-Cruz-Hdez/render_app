@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prediccion de costo electrico</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="page">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">Modelo de regresion</p>
+        <h1>Prediccion de costo electrico</h1>
+        <p class="summary">
+          Estima el costo de electricidad de una estructura usando los valores originales del dataset.
+        </p>
+      </div>
+      {% if prediction is not none %}
+      <aside class="result">
+        <span>Resultado estimado</span>
+        <strong>${{ "{:,.2f}".format(prediction) }}</strong>
+        <small>electricity cost</small>
+      </aside>
+      {% endif %}
+    </section>
+
+    {% if errors %}
+    <section class="errors" aria-live="polite">
+      {% for error in errors %}
+      <p>{{ error }}</p>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    <form method="post" class="form">
+      <div class="grid">
+        {% for field in fields %}
+        <label class="field">
+          <span>{{ field.label }} <small>{{ field.unit }}</small></span>
+          <input
+            type="number"
+            name="{{ field.name }}"
+            min="{{ field.min }}"
+            {% if field.max is defined %}max="{{ field.max }}"{% endif %}
+            step="{{ field.step }}"
+            placeholder="{{ field.example }}"
+            value="{{ values.get(field.name, '') }}"
+            required>
+        </label>
+        {% endfor %}
+
+        <label class="field">
+          <span>Structure type <small>category</small></span>
+          <select name="structure type" required>
+            <option value="">Selecciona una opcion</option>
+            {% for item in structure_types %}
+            <option value="{{ item }}" {% if values.get('structure type') == item %}selected{% endif %}>
+              {{ item }}
+            </option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+
+      <button type="submit">Realizar prediccion</button>
+    </form>
+  </main>
+</body>
+</html>
