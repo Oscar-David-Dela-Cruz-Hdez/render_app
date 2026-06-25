@@ -1,4 +1,1 @@
-Pega aqui la URL publica de Render cuando el despliegue termine.
-
-Ejemplo:
-https://electricity-cost-predictor.onrender.com
+https://render-app-wnar.onrender.com
